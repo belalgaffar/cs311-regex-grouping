@@ -53,6 +53,8 @@ python main.py
 python -m unittest test_grouping.py -v
 ```
 
+Optional interactive desktop GUI (built-in `tkinter`): run `python gui.py`.
+
 ---
 
 ## Sample Inputs & Outputs
