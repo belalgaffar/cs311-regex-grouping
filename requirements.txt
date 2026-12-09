@@ -1,2 +1,2 @@
-# Pure Python 3 Standard Library Only (no external dependencies required).
-# Tested with Python 3.10+ (including Python 3.14).
+# No third-party dependencies.
+# Pure Python 3 standard library: re, collections, itertools, unittest, tkinter
