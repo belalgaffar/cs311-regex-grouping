@@ -206,7 +206,7 @@ OK
 3. **Evaluated Baselines:**
    The paper compares OSG and HI+OSG against Yu's space-bounded grouping algorithm, Rohrer's Simulated Annealing (SA), and Random Grouping. Here we implement and compare against the **Single Composite DFA (Ungrouped)** and **Random Grouping** baselines to keep the focus on the paper's proposed HI and OSG algorithms.
 4. **Pairwise Surrogate Objective vs. Exact $k$-Way Compilation:**
-   Following Eq. (5) of the paper, OSG optimizes the pairwise interaction cutsize rather than recompiling DFAs inside the search loop. Because pairwise $I_{ij}$ is a second-order approximation of $k$-way state expansion, a random-initialized OSG trial can occasionally yield slightly fewer compiled states than HI+OSG on small rule sets (e.g., `260.3` avg vs. `281` in Case 2), whereas **HI + OSG** eliminates initialization randomness and produces a deterministic grouping within 2.5% of the optimal cutsize on Case 2 (527 in Case 2, 924 in Case 3).
+   Following Eq. (5) of the paper, OSG optimizes the pairwise interaction cutsize rather than recompiling DFAs inside the search loop. Because pairwise $I_{ij}$ is a second-order approximation of $k$-way state expansion, a random-initialized OSG trial can occasionally yield slightly fewer compiled states than HI+OSG on small rule sets (e.g., `260.3` avg vs. `281` in Case 2), whereas **HI + OSG** eliminates initialization randomness and produces a deterministic grouping within 2.5% of the optimal cutsize on Case 2 (527 in Case 2, 686 in Case 3).
 
 ## More Sample Inputs & Outputs
 1. A payload that matches. Input: the Case 2 rule set (case2_rules) plus the second entry of sample_payloads in demonstrate_live_dpi.
