@@ -206,11 +206,11 @@ OK
 3. **Evaluated Baselines:**
    The paper compares OSG and HI+OSG against Yu's space-bounded grouping algorithm, Rohrer's Simulated Annealing (SA), and Random Grouping. Here we implement and compare against the **Single Composite DFA (Ungrouped)** and **Random Grouping** baselines to keep the focus on the paper's proposed HI and OSG algorithms.
 4. **Pairwise Surrogate Objective vs. Exact $k$-Way Compilation:**
-   Following Eq. (5) of the paper, OSG optimizes the pairwise interaction cutsize rather than recompiling DFAs inside the search loop. Because pairwise $I_{ij}$ is a second-order approximation of $k$-way state expansion, a random-initialized OSG trial can occasionally yield slightly fewer compiled states than HI+OSG on small rule sets (e.g., `260.3` avg vs. `281` in Case 2), whereas **HI + OSG** eliminates all randomness and guarantees deterministic, reproducible grouping with near-optimal cutsize (`527` in Case 2, `686` in Case 3).
+   Following Eq. (5) of the paper, OSG optimizes the pairwise interaction cutsize rather than recompiling DFAs inside the search loop. Because pairwise $I_{ij}$ is a second-order approximation of $k$-way state expansion, a random-initialized OSG trial can occasionally yield slightly fewer compiled states than HI+OSG on small rule sets (e.g., `260.3` avg vs. `281` in Case 2), whereas **HI + OSG** eliminates initialization randomness and produces a deterministic grouping within 2.5% of the optimal cutsize on Case 2 (527 in Case 2, 924 in Case 3).
 
 ## More Sample Inputs & Outputs
 1. A payload that matches. Input: the Case 2 rule set (case2_rules) plus the second entry of sample_payloads in demonstrate_live_dpi.
-
+```python
 rules = ["ab.*cd.*ef", "helloword", "gh.*ij.*kl", "mn.*op",
          r"HOST\x3A[^\r]*Server", "FROM.*TO:", "^mailmsg.*qq.com", r"\xFE.{3}\x02"]
 payload = b"GET / HTTP/1.1\r\nHOST: api.service.local Server\r\n"
@@ -220,7 +220,8 @@ Output:
     Ungrouped DFA matched : [4]
     Grouped DFAs matched  : [4]  [EQUIVALENT]
     Matched Signatures    : r4(HOST\x3A[^\r]*Server)
-
+```
+```python
 2. A payload that does not match. Input: the same rule set with the payload b"fwd: mailmsg_alert@qq.com". Rule r6 starts with ^, so a mid-string occurrence must not match.
 
 Output:
@@ -228,7 +229,8 @@ Output:
     Ungrouped DFA matched : []
     Grouped DFAs matched  : []  [EQUIVALENT]
     Matched Signatures    : None
-
+```
+```python
 3. Grouping comparison on the same 8 rules (k = 3). Input: case2_rules with k=3, comparing Random Grouping (seed=0), HI Only, and HI + OSG.
 
 Output:
@@ -236,3 +238,4 @@ Output:
     Random (seed=0): {2} | {0,1,3,5,6,7} | {4} -> 2302 states
     HI Only:         {7} | {1,2,3,6} | {0,4,5} -> [24, 227, 124] (sum=375)
     HI + OSG:        {1,7} | {2,3,6} | {0,4,5} -> [44, 113, 124] (sum=281)
+```
