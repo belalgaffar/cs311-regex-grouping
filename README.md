@@ -208,7 +208,7 @@ OK
 4. **Pairwise Surrogate Objective vs. Exact $k$-Way Compilation:**
    Following Eq. (5) of the paper, OSG optimizes the pairwise interaction cutsize rather than recompiling DFAs inside the search loop. Because pairwise $I_{ij}$ is a second-order approximation of $k$-way state expansion, a random-initialized OSG trial can occasionally yield slightly fewer compiled states than HI+OSG on small rule sets (e.g., `260.3` avg vs. `281` in Case 2), whereas **HI + OSG** eliminates all randomness and guarantees deterministic, reproducible grouping with near-optimal cutsize (`527` in Case 2, `686` in Case 3).
 
-
+## More Sample Inputs & Outputs
 1. A payload that matches. Input: the Case 2 rule set (case2_rules) plus the second entry of sample_payloads in demonstrate_live_dpi.
 
 rules = ["ab.*cd.*ef", "helloword", "gh.*ij.*kl", "mn.*op",
